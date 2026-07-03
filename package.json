@@ -1,0 +1,27 @@
+{
+  "name": "proyecto-final-node",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/feprogram/proyecto-final-node.git"
+  },
+  "author": "Federico Ramos",
+  "license": "MIT",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/feprogram/proyecto-final-node/issues"
+  },
+  "homepage": "https://github.com/feprogram/proyecto-final-node#readme",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "firebase": "^12.15.0"
+  }
+}
