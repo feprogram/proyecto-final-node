@@ -1,5 +1,18 @@
 # proyecto-final-node
 
+# Cómo se conectan todos los archivos
+- index.js inicia la aplicación.
+- app.js configura el servidor y enlaza las rutas.
+- Cada router recibe los pedidos de una URL específica.
+- El router pasa el pedido al controller correspondiente.
+- El controller valida datos y llama al model cuando hace falta.
+- El model habla con Firebase para leer o escribir productos.
+- Cuando hay seguridad, el middleware comprueba el token antes de permitir la acción.
+- token.generator.js crea el token que el auth.controller devuelve al usuario.
+
+
+
+
 
 # API RESTfull
 
