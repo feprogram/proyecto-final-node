@@ -5,7 +5,7 @@ import {
   getProductById as getProductByIdModel,
   updateProduct as updateProductModel,
   deleteProduct as deleteProductModel,
-} from "../models/Product.js";
+} from "../models/product.js";
 
 export const getProducts = async (req, res) => {
   const products = await getProductsModel();
