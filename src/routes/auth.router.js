@@ -1,3 +1,4 @@
+// Define las rutas de autenticación de la API.
 import {Router} from "express";
 
 import { login } from "../controllers/auth.controller.js";

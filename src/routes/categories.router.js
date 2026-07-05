@@ -1,3 +1,4 @@
+// Define las rutas de categorías de la API.
 import { Router } from "express";
 const router = Router();
 

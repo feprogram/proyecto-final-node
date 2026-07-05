@@ -1,3 +1,4 @@
+// Prueba el endpoint de autenticación.
 import request from "supertest";
 import app from "../app.js";
 

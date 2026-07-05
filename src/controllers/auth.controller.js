@@ -1,6 +1,5 @@
+// Maneja el login de usuarios y la generación de tokens.
 import { generateToken } from "../utils/token.generator.js";
-
-// Estas 4 líneas de código son el ejemplo usado en la clase 14.
 
 const default_user = {
   id: 1,
@@ -11,16 +10,13 @@ const default_user = {
 };
 
 export const login = (req, res) => {
-  //console.log(req.body);
-
   const { email, password } = req.body;
 
-if (!email || !password){
-
+  if (!email || !password) {
     return res.status(400).json({
-        message: "Faltan credenciales"
+      message: "Faltan credenciales",
     });
-}
+  }
 
   if (email !== default_user.email || password !== default_user.password) {
     return res.status(401).json({
@@ -30,7 +26,7 @@ if (!email || !password){
 
   const token = generateToken(default_user);
 
-  res.json({
+  return res.json({
     message: "Login exitoso",
     token,
   });

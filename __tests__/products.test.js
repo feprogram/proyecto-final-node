@@ -1,3 +1,4 @@
+// Prueba el CRUD de productos mediante la API.
 import request from "supertest";
 import app from "../app.js";
 

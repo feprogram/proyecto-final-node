@@ -1,3 +1,4 @@
+// Inicia el servidor HTTP de la aplicación.
 import dotenv from "dotenv";
 dotenv.config();
 import app from "./app.js";

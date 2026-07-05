@@ -1,3 +1,4 @@
+// Controla las operaciones CRUD de categorías.
 export const createCategory = (req, res) => {
   const { title } = req.body;
 

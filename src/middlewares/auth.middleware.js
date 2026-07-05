@@ -1,3 +1,4 @@
+// Valida tokens JWT para proteger rutas privadas.
 import dotenv from "dotenv";
 dotenv.config();
 
@@ -17,7 +18,7 @@ export const auth = (req, res, next) => {
   }
 
   try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const decoded = jwt.verify(token, process.env.JWT_SECRET || "dev_secret");
 
     req.user = decoded;
 

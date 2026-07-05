@@ -1,3 +1,4 @@
+// Genera tokens JWT para la autenticación.
 import dotenv from "dotenv";
 dotenv.config();
 import jwt from "jsonwebtoken";
@@ -7,5 +8,7 @@ export const generateToken = (userData) => {
     id: userData.id,
   };
 
-  return jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: "1h" });
+  const secret = process.env.JWT_SECRET || "dev_secret";
+
+  return jwt.sign(payload, secret, { expiresIn: "1h" });
 };

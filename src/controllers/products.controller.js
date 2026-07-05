@@ -1,3 +1,4 @@
+// Controla las operaciones CRUD de productos.
 import {
   createProduct as createProductModel,
   getProducts as getProductsModel,

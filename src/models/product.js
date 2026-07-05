@@ -1,3 +1,4 @@
+// Abstrae la interacción con la colección de productos en Firestore.
 import db from "../config/firebase.js";
 
 import {

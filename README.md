@@ -1,97 +1,69 @@
-# proyecto-final-node
+# API (Proyecto Final Back-End/Node-JS)
 
-# Cómo se conectan todos los archivos
-- index.js inicia la aplicación.
-- app.js configura el servidor y enlaza las rutas.
-- Cada router recibe los pedidos de una URL específica.
-- El router pasa el pedido al controller correspondiente.
-- El controller valida datos y llama al model cuando hace falta.
-- El model habla con Firebase para leer o escribir productos.
-- Cuando hay seguridad, el middleware comprueba el token antes de permitir la acción.
-- token.generator.js crea el token que el auth.controller devuelve al usuario.
+API REST desarrollada en Node.js con Express para administrar el catálogo de productos de una tienda en línea. Permite consultar, crear, actualizar y eliminar productos almacenados en Firebase Firestore, además de autenticar usuarios mediante JWT.
 
+## Stack
+- Node.js
+- Express.js
+- Firebase Firestore
+- JWT (jsonwebtoken)
+- Jest + Supertest para pruebas
+- dotenv para variables de entorno
 
-
-
-
-# API RESTfull
-
-## Create Product
-
-method: POST
-
-endpoint: /api/products
-
-body:
-
-```json
-{
-  "title": "Producto 1",
-  "price": 100
-}
+## Cómo manipular la app
+### Instalar dependencias
+```bash
+npm install
 ```
 
-response:
-
-```json
-{
-  "id": 1,
-  "title": "Producto 1",
-  "price": 100
-}
+### Ejecutar en modo desarrollo
+```bash
+npm run dev
 ```
 
-status: 201
-
-## Error Create Product
-
-method: POST
-
-endpoint: /api/products
-
-body:
-
-```json
-{
-  "title": "Producto 1"
-}
+### Ejecutar la app normalmente
+```bash
+npm start
 ```
 
-response:
-
-```json
-{
-  "error": "El campo price es requerido"
-}
-```
-
-status: 422
-
-## Testing
-
-### Install dependencies
-
-```shell
-npm install -D jest supertest
-```
-
-### Run tests
-
-```shell
+### Ejecutar pruebas
+```bash
 npm test
 ```
 
-### package.json
+### Endpoints principales
+- `GET /api/products` → lista de productos
+- `GET /api/products/:id` → producto por id
+- `POST /api/products` → crear producto (requiere token)
+- `PUT /api/products/:id` → actualizar producto (requiere token)
+- `DELETE /api/products/:id` → eliminar producto (requiere token)
+- `POST /api/auth/login` → login de usuario
 
-```json
-{
-  "scripts": {
-    ...
-    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
-  },
-  "devDependencies": {
-    "jest": "^26.6.3",
-    "supertest": "^6.1.3"
-  }
-}
-```
+## Manejo de errores
+La aplicación responde con estados HTTP para distintos casos:
+- `404` para rutas no definidas o recursos no encontrados
+- `401` cuando falta o es inválido el token de autenticación
+- `403` cuando el token no es válido o expiró
+- `400` para peticiones con datos inválidos o faltantes
+- `500` para errores internos del servidor
+
+## Tecnologías utilizadas
+- Node.js
+- Express
+- Firebase
+- JWT
+- Jest
+- Supertest
+- dotenv
+
+## Cómo se conectan los archivos
+- `index.js` inicia la aplicación.
+- `app.js` configura el servidor y enlaza las rutas.
+- Cada router recibe las peticiones de una URL específica.
+- El router delega al controller correspondiente.
+- El controller valida datos y llama al model cuando hace falta.
+- El model interactúa con Firebase para leer o escribir información.
+- El middleware valida el token antes de permitir acciones protegidas.
+- `token.generator.js` crea el token que devuelve el controlador de autenticación.
+
+

@@ -1,3 +1,4 @@
+// Prueba la ruta raíz del servidor.
 import request from "supertest";
 import app from "../app.js";
 
